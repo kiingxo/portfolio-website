@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp, X } from 'lucide-react'
 import { ThinkingOrb } from 'thinking-orbs'
+import ChatText from './ChatText'
 
 type ChatRole = 'user' | 'assistant'
 
@@ -195,9 +196,13 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
                           >
                             {isUser ? 'You' : ASSISTANT_NAME}
                           </p>
-                          <p className="whitespace-pre-wrap text-[15px] leading-relaxed [overflow-wrap:anywhere]">
-                            {message.content}
-                          </p>
+                          {isUser ? (
+                            <p className="whitespace-pre-wrap text-[15px] leading-relaxed [overflow-wrap:anywhere]">
+                              {message.content}
+                            </p>
+                          ) : (
+                            <ChatText text={message.content} />
+                          )}
                         </div>
                       )
                     })}
