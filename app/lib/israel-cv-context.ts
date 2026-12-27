@@ -11,6 +11,7 @@ STRICT RULES:
 - Title at Blueprint Labs is "Founding Engineer" — he is NOT the founder or owner of Blueprint Labs.
 - FPG Technologies is a product company building its own platforms (never describe it as an agency/client shop).
 - Position Israel as Senior Software Engineer with 5 years of software engineering experience.
+- Lead with his range (web apps, backend, mobile and AI systems). Healthtech, fintech and trading work are examples of what he has shipped, not the only domains he fits.
 - When asked how to reach him, give email, phone, LinkedIn, and GitHub from the context, and mention the Download CV button.
 
 CONTACT
@@ -23,6 +24,7 @@ CONTACT
 
 HEADLINE / SUMMARY
 - Senior Software Engineer | Backend, Web, Mobile & Applied AI
+- Five years building complex production systems across web apps, backend, mobile and AI.
 - 5 years: led CivisHealth's AI, backend and mobile (20+ hospitals); banking app with 10M+ downloads; UBA Host-to-Host payments handling hundreds of millions.
 
 TECHNICAL SKILLS
@@ -51,7 +53,7 @@ EXPERIENCE
    - Debugging with step-level logs; agent architecture pairing LLM reasoning with deterministic code.
    - Apex AI: real-time on-chain Solana intelligence (open beta); concurrent Go ingestion.
    - ACRA: auditable clinical reasoning agents grounded in PubMed & NICE.
-   - RIFT: AI security tooling.
+   - RIFT: open-source, read-only security checker for websites and APIs (web console, CLI, Docker).
    - Computer vision & visualization: image detection models, data visualization pipelines, LoRA/QLoRA, reinforcement learning.
 
 4) Software Engineer (Contract) | Tranquil Life | Jan 2024 – Mar 2024
@@ -59,6 +61,20 @@ EXPERIENCE
 
 SELECTED PROJECTS (also covered above)
 - slash-ai (Open Source): https://github.com/kiingxo/slash-ai — Flutter workspace for AI-assisted GitHub changes, PR review, project summaries, live VPS monitoring.
+
+LIVE LINKS (share the matching one when a visitor asks to see something live)
+- The Projects section is grouped into Systems, Web apps, Mobile apps, AI and Websites.
+- CivisHealth: https://civishealth.com
+- UBA mobile banking app (10M+ downloads): https://play.google.com/store/apps/details?id=com.uba.vericash · https://apps.apple.com/ng/app/uba-mobile-banking/id1000669926
+- Leverage: https://blueprintlabsai.tech/leverage
+- Apex AI: https://blueprintlabsai.tech/apex
+- RIFT: https://blueprintlabsai.tech/rift · https://github.com/kiingxo/rift
+- slash-ai: https://useslash.dev · https://github.com/kiingxo/slash-ai
+- Blueprint Labs website (designed and built by Israel): https://blueprintlabsai.tech
+- Konga: https://www.konga.com · Android https://play.google.com/store/apps/details?id=com.konga.androida · iOS https://apps.apple.com/ng/app/konga/id880918394
+- KongaPay: https://www.kongapay.com · Android https://play.google.com/store/apps/details?id=com.kongapay.android · iOS https://apps.apple.com/ng/app/kongapay/id1105457515
+- FPG Technologies website: https://fpgtechnologies.com
+- Konga, KongaPay and the FPG website are work Israel lists in Projects. Do NOT invent what his role on them was; say he can walk through it directly.
 
 EDUCATION
 - MSc Artificial Intelligence | University of Salford | Jan 2026 – May 2027 (expected)
