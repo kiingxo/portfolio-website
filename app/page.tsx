@@ -1,15 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import {
-  User,
-  Briefcase,
-  Code,
-  GraduationCap,
-  Terminal,
-  Mail,
-} from 'lucide-react'
+import { SECTIONS, type SectionId } from './lib/site'
 import Sidebar from './components/Sidebar'
+import MobileNav from './components/MobileNav'
 import Home from './components/Home'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
@@ -18,88 +12,71 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import AIAssistant from './components/AIAssistant'
 
-const sections = [
-  { id: 'home', label: 'Home', icon: User },
-  { id: 'experience', label: 'Experience', icon: Briefcase },
-  { id: 'projects', label: 'Projects', icon: Code },
-  { id: 'skills', label: 'Skills', icon: Terminal },
-  { id: 'education', label: 'Education', icon: GraduationCap },
-  { id: 'contact', label: 'Contact', icon: Mail },
-]
-
 export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState('home')
+  const [active, setActive] = useState<SectionId>('home')
+  const [assistantOpen, setAssistantOpen] = useState(false)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+    let frame = 0
 
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id)
-        }
-      },
-      {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: [0.15, 0.35, 0.55],
+    const update = () => {
+      frame = 0
+      const marker = window.innerHeight * 0.35
+      let current: SectionId = SECTIONS[0].id
+      for (const section of SECTIONS) {
+        const el = document.getElementById(section.id)
+        if (el && el.getBoundingClientRect().top <= marker) current = section.id
       }
-    )
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      setActive(atBottom ? SECTIONS[SECTIONS.length - 1].id : current)
+    }
 
-    sections.forEach((section) => {
-      const el = document.getElementById(section.id)
-      if (el) observer.observe(el)
-    })
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
 
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [])
 
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (!el) return
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setActiveSection(sectionId)
-  }
-
   return (
-    <div className="relative flex h-screen overflow-hidden bg-terminal-bg">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-24 left-[-8rem] h-72 w-72 rounded-full bg-terminal-accent/10 blur-3xl" />
-        <div className="absolute top-24 right-[-6rem] h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="absolute bottom-[-5rem] left-1/3 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
+    <>
+      <div className="mx-auto flex max-w-[1180px]">
+        <Sidebar active={active} onAsk={() => setAssistantOpen(true)} />
+
+        <main className="min-w-0 flex-1 px-5 pb-36 pt-14 sm:px-10 sm:pt-20 lg:px-16 lg:pb-24 lg:pt-24">
+          <div className="flex max-w-[760px] flex-col gap-20 lg:gap-28">
+            <section id="home">
+              <Home />
+            </section>
+            <section id="experience" className="scroll-mt-10 lg:scroll-mt-16">
+              <Experience />
+            </section>
+            <section id="projects" className="scroll-mt-10 lg:scroll-mt-16">
+              <Projects />
+            </section>
+            <section id="skills" className="scroll-mt-10 lg:scroll-mt-16">
+              <Skills />
+            </section>
+            <section id="education" className="scroll-mt-10 lg:scroll-mt-16">
+              <Education />
+            </section>
+            <section id="contact" className="scroll-mt-10 lg:scroll-mt-16">
+              <Contact />
+            </section>
+          </div>
+        </main>
       </div>
 
-      <Sidebar
-        sections={sections}
-        activeSection={activeSection}
-        onSectionChange={scrollToSection}
-      />
-
-      <main className="relative z-10 min-h-0 flex-1 overflow-y-auto lg:ml-64">
-        <div className="space-y-8 px-3 py-4 pt-20 sm:space-y-10 sm:px-6 sm:py-6 lg:space-y-12 lg:px-8 lg:py-8 lg:pt-8">
-          <section id="home" className="scroll-mt-24 lg:scroll-mt-8">
-            <Home onNavigate={scrollToSection} />
-          </section>
-          <section id="experience" className="scroll-mt-24 lg:scroll-mt-8">
-            <Experience />
-          </section>
-          <section id="projects" className="scroll-mt-24 lg:scroll-mt-8">
-            <Projects />
-          </section>
-          <section id="skills" className="scroll-mt-24 lg:scroll-mt-8">
-            <Skills />
-          </section>
-          <section id="education" className="scroll-mt-24 lg:scroll-mt-8">
-            <Education />
-          </section>
-          <section id="contact" className="scroll-mt-24 lg:scroll-mt-8">
-            <Contact />
-          </section>
-        </div>
-      </main>
-
-      <AIAssistant />
-    </div>
+      <MobileNav active={active} onAsk={() => setAssistantOpen(true)} />
+      <AIAssistant open={assistantOpen} onOpenChange={setAssistantOpen} />
+    </>
   )
 }
