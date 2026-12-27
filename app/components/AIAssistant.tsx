@@ -41,7 +41,9 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  const statusLabel = offline ? 'Offline' : loading ? 'Thinking' : 'Online'
+  /** Waiting for the first words, as opposed to a reply that is already arriving. */
+  const waiting = loading && messages[messages.length - 1]?.role !== 'assistant'
+  const statusLabel = offline ? 'Offline' : waiting ? 'Thinking' : loading ? 'Replying' : 'Online'
   const orbState = offline ? 'shaping' : loading ? 'solving' : 'listening'
 
   useEffect(() => {
@@ -77,6 +79,7 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
     setLoading(true)
     setOffline(false)
 
+    let streamed = ''
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
@@ -86,7 +89,27 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
         }),
       })
 
-      const data = await res.json().catch(() => null)
+      // A reply arrives as a text stream; a failure to start one arrives as JSON.
+      const streaming = (res.headers.get('content-type') ?? '').indexOf('text/plain') === 0
+      if (res.ok && res.body && streaming) {
+        const id = newId()
+        const reader = res.body.getReader()
+        const decoder = new TextDecoder()
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          streamed += decoder.decode(value, { stream: true })
+          const content = streamed
+          setMessages((prev) =>
+            prev.some((m) => m.id === id)
+              ? prev.map((m) => (m.id === id ? { ...m, content } : m))
+              : [...prev, { id, role: 'assistant', content }]
+          )
+        }
+        if (streamed.trim()) return
+      }
+
+      const data = streaming ? null : await res.json().catch(() => null)
       const reply =
         typeof data?.reply === 'string' && data.reply.trim()
           ? data.reply.trim()
@@ -97,6 +120,8 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
         setOffline(true)
       }
     } catch {
+      // A reply that was cut off part-way stays as it is.
+      if (streamed.trim()) return
       setOffline(true)
       setMessages((prev) => [
         ...prev,
@@ -207,7 +232,7 @@ export default function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
                       )
                     })}
 
-                    {loading && (
+                    {waiting && (
                       <div>
                         <p className="mb-1 font-mono text-[11px] text-accent">{ASSISTANT_NAME}</p>
                         <ThinkingOrb
