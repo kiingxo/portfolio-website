@@ -53,12 +53,17 @@ export default function Skills() {
       ],
     },
     {
-      title: 'Mobile & frontend',
+      title: 'Web & Mobile Applications',
       icon: Smartphone,
       color: 'text-cyan-400',
       items: [
-        'Flutter (mobile and web)',
+        'React',
+        'Next.js',
         'Angular',
+        'TypeScript',
+        'HTML5/CSS3',
+        'Tailwind CSS',
+        'Flutter (mobile and web)',
         'Chrome extensions',
         'Real-time live views',
         'Voice/video call integration',
@@ -163,10 +168,10 @@ export default function Skills() {
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-terminal-accent mb-1 sm:mb-2">
-                  3
+                  4
                 </div>
                 <div className="text-terminal-secondary text-xs sm:text-sm">
-                  Domains (Backend · Mobile · AI)
+                  Domains (Backend · Web · Mobile · AI)
                 </div>
               </div>
             </div>

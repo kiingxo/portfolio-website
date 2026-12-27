@@ -58,7 +58,7 @@ export default function Home({ onNavigate }: HomeProps) {
                       ISRAEL SOYOMBO
                     </h1>
                     <p className="mt-3 text-base sm:text-lg font-semibold text-terminal-accent">
-                      Senior Software Engineer | Backend, Mobile &amp; Applied AI
+                      Senior Software Engineer | Backend, Web, Mobile &amp; Applied AI
                     </p>
                     <p className="mt-2 text-sm sm:text-base text-terminal-secondary">
                       5 years of software engineering — product platforms in healthtech, fintech, and production AI.
