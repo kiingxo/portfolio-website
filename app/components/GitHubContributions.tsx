@@ -79,12 +79,18 @@ export default function GitHubContributions() {
     if (!weeks.length) return []
     const labels: { index: number; label: string }[] = []
     let lastMonth = -1
+    let lastLabelIndex = -99
+    // Week column is 11px cell + 3px gap = 14px; keep labels ≥3 columns apart so they don't collide.
+    const minColumnGap = 3
     weeks.forEach((week, index) => {
       const firstDay = week[0]
       if (!firstDay) return
       const month = Number(firstDay.date.slice(5, 7)) - 1
       if (month !== lastMonth) {
-        labels.push({ index, label: MONTH_LABELS[month] })
+        if (index - lastLabelIndex >= minColumnGap || labels.length === 0) {
+          labels.push({ index, label: MONTH_LABELS[month] })
+          lastLabelIndex = index
+        }
         lastMonth = month
       }
     })
@@ -129,8 +135,8 @@ export default function GitHubContributions() {
               {monthLabels.map(({ index, label }) => (
                 <span
                   key={`${label}-${index}`}
-                  className="absolute text-[10px] text-terminal-secondary"
-                  style={{ left: `${index * 12 + 2}px` }}
+                  className="absolute text-[10px] leading-none text-terminal-secondary whitespace-nowrap"
+                  style={{ left: `${index * 14}px` }}
                 >
                   {label}
                 </span>

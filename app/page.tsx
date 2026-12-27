@@ -63,7 +63,7 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-terminal-bg">
+    <div className="relative flex h-screen overflow-hidden bg-terminal-bg">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-[-8rem] h-72 w-72 rounded-full bg-terminal-accent/10 blur-3xl" />
         <div className="absolute top-24 right-[-6rem] h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -76,7 +76,7 @@ export default function Portfolio() {
         onSectionChange={scrollToSection}
       />
 
-      <main className="relative z-10 flex-1 overflow-y-auto lg:ml-0">
+      <main className="relative z-10 min-h-0 flex-1 overflow-y-auto lg:ml-64">
         <div className="space-y-8 px-3 py-4 pt-20 sm:space-y-10 sm:px-6 sm:py-6 lg:space-y-12 lg:px-8 lg:py-8 lg:pt-8">
           <section id="home" className="scroll-mt-24 lg:scroll-mt-8">
             <Home onNavigate={scrollToSection} />
