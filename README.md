@@ -13,6 +13,7 @@ Personal portfolio of Israel Soyombo, Senior Software Engineer working across we
 - **Built for phones.** The sidebar becomes a bottom tab bar on small screens, with the assistant one tap away. Long sections open short and expand on demand.
 - **GitHub activity that ends on today.** The heatmap shows as many of the most recent weeks as fit the screen. Nothing scrolls sideways.
 - **Light and dark.** The site follows the visitor's system theme.
+- **Projects by category.** Work is grouped into Systems, Web apps, Mobile apps, AI and Websites, with links to the live site or store listing where one exists.
 - **Less noise.** Repeated stats, filler copy and decorative shell commands were removed.
 - **KORE.** The portfolio assistant keeps its grounding in the CV and opens as a sheet on phones.
 

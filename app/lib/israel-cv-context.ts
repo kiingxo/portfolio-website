@@ -53,7 +53,7 @@ EXPERIENCE
    - Debugging with step-level logs; agent architecture pairing LLM reasoning with deterministic code.
    - Apex AI: real-time on-chain Solana intelligence (open beta); concurrent Go ingestion.
    - ACRA: auditable clinical reasoning agents grounded in PubMed & NICE.
-   - RIFT: AI security tooling.
+   - RIFT: open-source, read-only security checker for websites and APIs (web console, CLI, Docker).
    - Computer vision & visualization: image detection models, data visualization pipelines, LoRA/QLoRA, reinforcement learning.
 
 4) Software Engineer (Contract) | Tranquil Life | Jan 2024 – Mar 2024
@@ -61,6 +61,20 @@ EXPERIENCE
 
 SELECTED PROJECTS (also covered above)
 - slash-ai (Open Source): https://github.com/kiingxo/slash-ai — Flutter workspace for AI-assisted GitHub changes, PR review, project summaries, live VPS monitoring.
+
+LIVE LINKS (share the matching one when a visitor asks to see something live)
+- The Projects section is grouped into Systems, Web apps, Mobile apps, AI and Websites.
+- CivisHealth: https://civishealth.com
+- UBA mobile banking app (10M+ downloads): https://play.google.com/store/apps/details?id=com.uba.vericash · https://apps.apple.com/ng/app/uba-mobile-banking/id1000669926
+- Leverage: https://blueprintlabsai.tech/leverage
+- Apex AI: https://blueprintlabsai.tech/apex
+- RIFT: https://blueprintlabsai.tech/rift · https://github.com/kiingxo/rift
+- slash-ai: https://useslash.dev · https://github.com/kiingxo/slash-ai
+- Blueprint Labs website (designed and built by Israel): https://blueprintlabsai.tech
+- Konga: https://www.konga.com · Android https://play.google.com/store/apps/details?id=com.konga.androida · iOS https://apps.apple.com/ng/app/konga/id880918394
+- KongaPay: https://www.kongapay.com · Android https://play.google.com/store/apps/details?id=com.kongapay.android · iOS https://apps.apple.com/ng/app/kongapay/id1105457515
+- FPG Technologies website: https://fpgtechnologies.com
+- Konga, KongaPay and the FPG website are work Israel lists in Projects. Do NOT invent what his role on them was; say he can walk through it directly.
 
 EDUCATION
 - MSc Artificial Intelligence | University of Salford | Jan 2026 – May 2027 (expected)

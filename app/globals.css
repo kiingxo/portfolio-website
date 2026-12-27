@@ -109,6 +109,15 @@
     @apply border border-ink/70 hover:border-accent hover:text-accent;
   }
 
+  /* Tab rows may scroll on very narrow screens; the scrollbar stays out of sight. */
+  .tabs-row {
+    scrollbar-width: none;
+  }
+
+  .tabs-row::-webkit-scrollbar {
+    display: none;
+  }
+
   .link {
     @apply underline decoration-muted/50 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
