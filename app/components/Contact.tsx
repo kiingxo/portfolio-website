@@ -1,46 +1,48 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Globe } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, Download } from 'lucide-react'
+
+const CV_PDF_PATH = '/Israel_Soyombo_CV.pdf'
 
 export default function Contact() {
   const contactInfo = [
     {
       icon: Mail,
-      label: "Email",
-      value: "israelsoyombo@gmail.com",
-      link: "mailto:israelsoyombo@gmail.com",
-      color: "text-blue-400"
+      label: 'Email',
+      value: 'israelsoyombo@gmail.com',
+      link: 'mailto:israelsoyombo@gmail.com',
+      color: 'text-blue-400',
     },
     {
       icon: Phone,
-      label: "Phone",
-      value: "+447827822553",
-      link: "tel:+447827822553",
-      color: "text-green-400"
+      label: 'Phone',
+      value: '+44 7827 822553',
+      link: 'tel:+447827822553',
+      color: 'text-green-400',
     },
     {
       icon: MapPin,
-      label: "Location",
-      value: "Manchester, United Kingdom",
-      link: "#",
-      color: "text-red-400"
-    }
+      label: 'Location',
+      value: 'Manchester, UK',
+      link: '#',
+      color: 'text-red-400',
+    },
   ]
 
   const socialLinks = [
     {
-      icon: Globe,
-      label: "Portfolio",
-      url: "#",
-      color: "text-cyan-400"
+      icon: Linkedin,
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/israel-soyombo-423041177',
+      color: 'text-sky-400',
     },
     {
       icon: Github,
-      label: "GitHub",
-      url: "#",
-      color: "text-gray-400"
-    }
+      label: 'GitHub',
+      url: 'https://github.com/kiingxo',
+      color: 'text-gray-300',
+    },
   ]
 
   return (
@@ -55,15 +57,32 @@ export default function Contact() {
           <div className="terminal-dot bg-terminal-error"></div>
           <div className="terminal-dot bg-terminal-warning"></div>
           <div className="terminal-dot bg-terminal-accent"></div>
-          <span className="text-terminal-text text-xs sm:text-sm ml-2">soyombo@portfolio:~$ ./contact.sh</span>
+          <span className="text-terminal-text text-xs sm:text-sm ml-2">
+            soyombo@portfolio:~$ ./contact.sh
+          </span>
         </div>
-        
+
         <div className="terminal-content p-4 sm:p-6">
           <div className="command-line mb-4 sm:mb-6">
             <span className="text-terminal-accent">$</span> cat contact_info.txt
           </div>
-          
-          {/* Contact Information */}
+
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.15 }}
+            className="mb-6"
+          >
+            <a
+              href={CV_PDF_PATH}
+              download="Israel_Soyombo_CV.pdf"
+              className="inline-flex items-center gap-2 rounded-xl border border-terminal-accent/50 bg-terminal-accent/15 px-4 py-3 text-sm font-medium text-terminal-accent hover:bg-terminal-accent/25 transition-colors"
+            >
+              <Download size={16} />
+              Download CV (PDF)
+            </a>
+          </motion.div>
+
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -75,15 +94,17 @@ export default function Contact() {
                 const Icon = contact.icon
                 return (
                   <motion.a
-                    key={index}
+                    key={contact.label}
                     href={contact.link}
-                    initial={{ scale: 0.9, opacity: 0 }}
+                    initial={{ scale: 0.95, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
+                    transition={{ delay: 0.25 + index * 0.08 }}
                     className="surface-panel p-4 sm:p-6 hover:border-terminal-accent/40 transition-colors duration-200 group"
                   >
                     <div className="flex items-center space-x-2 sm:space-x-3 mb-2 sm:mb-3">
-                      <Icon className={`${contact.color} w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform`} />
+                      <Icon
+                        className={`${contact.color} w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform`}
+                      />
                       <h3 className="text-terminal-accent font-semibold text-sm sm:text-base">
                         {contact.label}
                       </h3>
@@ -96,8 +117,7 @@ export default function Contact() {
               })}
             </div>
           </motion.div>
-          
-          {/* Social Links */}
+
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -109,18 +129,20 @@ export default function Contact() {
             </div>
             <div className="surface-panel p-4 sm:p-6">
               <h3 className="text-terminal-accent font-semibold mb-3 sm:mb-4 text-sm sm:text-base">
-                Connect with me
+                Connect
               </h3>
               <div className="flex flex-col sm:flex-row sm:space-x-6 space-y-2 sm:space-y-0">
                 {socialLinks.map((social, index) => {
                   const Icon = social.icon
                   return (
                     <motion.a
-                      key={index}
+                      key={social.label}
                       href={social.url}
-                      initial={{ scale: 0.9, opacity: 0 }}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ scale: 0.95, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: 0.5 + index * 0.1 }}
+                      transition={{ delay: 0.45 + index * 0.08 }}
                       className={`${social.color} hover:text-terminal-accent transition-colors duration-200 group`}
                     >
                       <div className="flex items-center space-x-2">
@@ -135,26 +157,25 @@ export default function Contact() {
               </div>
             </div>
           </motion.div>
-          
-          {/* Focus Area */}
+
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="mt-6 sm:mt-8 surface-panel p-4 sm:p-5"
+            transition={{ delay: 0.55 }}
+            className="surface-panel p-4 sm:p-5"
           >
             <div className="command-line mb-2 sm:mb-3">
               <span className="text-terminal-accent">$</span> ./current_focus.sh
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-terminal-accent rounded-full animate-pulse"></div>
-                <span className="text-terminal-text text-xs sm:text-sm">Focus: Flutter, Go, distributed systems, and agentic AI</span>
-              </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-terminal-accent rounded-full animate-pulse"></div>
+              <span className="text-terminal-text text-xs sm:text-sm">
+                Focus: Backend, mobile &amp; applied AI — Senior Software Engineer, Manchester UK
+              </span>
             </div>
           </motion.div>
         </div>
       </div>
     </motion.div>
   )
-} 
+}
