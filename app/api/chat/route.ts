@@ -1,17 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ISRAEL_CV_SYSTEM_PROMPT } from '@/app/lib/israel-cv-context'
+import { candidateModels } from '@/app/lib/openrouter-models'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
-/** Prefer openrouter/free, then current free instruct models. */
-const FREE_MODELS = [
-  'openrouter/free',
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'google/gemma-3-27b-it:free',
-  'mistralai/mistral-small-3.1-24b-instruct:free',
-] as const
+/** One slow model must not use up the whole request. */
+const ATTEMPT_TIMEOUT_MS = 25_000
+/** No new model is tried once this much time has gone. */
+const TOTAL_BUDGET_MS = 45_000
 
 type ChatMessage = {
   role: 'user' | 'assistant' | 'system'
@@ -23,18 +22,6 @@ const MISSING_KEY_REPLY =
 
 const UPSTREAM_FAIL_REPLY =
   "I couldn't reach the AI service right now. Please browse the Experience and Projects sections on this site, download Israel's CV (PDF), or email israelsoyombo@gmail.com."
-
-function isRateLimited(status: number, bodyText: string): boolean {
-  if (status === 429) return true
-  const lower = bodyText.toLowerCase()
-  return (
-    lower.includes('rate') ||
-    lower.includes('quota') ||
-    lower.includes('capacity') ||
-    lower.includes('temporarily') ||
-    lower.includes('overloaded')
-  )
-}
 
 async function callOpenRouter(
   apiKey: string,
@@ -49,11 +36,15 @@ async function callOpenRouter(
       'HTTP-Referer': 'https://kiingxoportfolio.vercel.app',
       'X-Title': 'Israel Soyombo Portfolio',
     },
+    signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
     body: JSON.stringify({
       model,
       messages,
       temperature: 0.3,
-      max_tokens: 700,
+      // Many free models reason before they answer, and that reasoning counts
+      // against max_tokens. Keep it light and leave room for the reply itself.
+      max_tokens: 2000,
+      reasoning: { effort: 'low', exclude: true },
     }),
   })
 
@@ -115,8 +106,10 @@ export async function POST(req: NextRequest) {
       ...cleaned,
     ]
 
-    let lastError = ''
-    for (const model of FREE_MODELS) {
+    const startedAt = Date.now()
+    const attempts: string[] = []
+    for (const model of await candidateModels(apiKey)) {
+      if (Date.now() - startedAt > TOTAL_BUDGET_MS) break
       try {
         const result = await callOpenRouter(apiKey, model, messages)
         if (result.ok) {
@@ -127,18 +120,15 @@ export async function POST(req: NextRequest) {
           })
         }
 
-        lastError = `model=${model} status=${result.status}`
-        // Try next free model on rate limits / temporary capacity issues.
-        if (isRateLimited(result.status, result.body) || result.status >= 500) {
-          continue
-        }
-        // Auth / bad request — don't keep retrying other models needlessly for 401/403.
-        if (result.status === 401 || result.status === 403) {
-          break
-        }
+        attempts.push(`${model}=${result.status}`)
+        // The response only carries status codes; the reason goes to the server log.
+        console.error(`[kore] ${model} failed with ${result.status}: ${result.body.slice(0, 300)}`)
+        // A bad or blocked key fails the same way on every model.
+        if (result.status === 401 || result.status === 403) break
       } catch (err) {
-        lastError = err instanceof Error ? err.message : 'fetch_failed'
-        continue
+        const reason = err instanceof Error ? err.name : 'fetch_failed'
+        attempts.push(`${model}=${reason}`)
+        console.error(`[kore] ${model} threw ${reason}`)
       }
     }
 
@@ -146,7 +136,7 @@ export async function POST(req: NextRequest) {
       ok: false,
       reply: UPSTREAM_FAIL_REPLY,
       reason: 'upstream_error',
-      detail: lastError || undefined,
+      detail: attempts.join('; ') || undefined,
     })
   } catch {
     return NextResponse.json({
