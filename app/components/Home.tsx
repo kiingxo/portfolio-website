@@ -10,6 +10,22 @@ const strengths = [
   { title: 'AI with guardrails', text: 'LLM reasoning checked by deterministic code.' },
 ]
 
+// A two-line brief under the heatmap; the Education section has the detail.
+const education = [
+  {
+    degree: 'MSc Artificial Intelligence',
+    school: 'University of Salford',
+    shortSchool: 'Salford',
+    years: '2026–27',
+  },
+  {
+    degree: 'BSc Computer Science',
+    school: 'Bowen University',
+    shortSchool: 'Bowen',
+    years: '2018–22',
+  },
+]
+
 export default function Home() {
   return (
     <div className="flex flex-col gap-12 lg:gap-14">
@@ -57,7 +73,23 @@ export default function Home() {
         </div>
       </header>
 
-      <GitHubContributions />
+      <div className="flex flex-col gap-5">
+        <GitHubContributions />
+
+        <dl className="grid gap-x-6 gap-y-1 font-mono text-[11px] leading-relaxed text-muted sm:grid-cols-[auto_minmax(0,1fr)] sm:text-xs">
+          <dt className="eyebrow pt-px">Education</dt>
+          {education.map((item) => (
+            <dd key={item.degree} className="sm:col-start-2">
+              <span className="text-ink">{item.degree}</span>
+              {' · '}
+              <span className="sm:hidden">{item.shortSchool}</span>
+              <span className="hidden sm:inline">{item.school}</span>
+              {' · '}
+              <span className="whitespace-nowrap">{item.years}</span>
+            </dd>
+          ))}
+        </dl>
+      </div>
 
       <dl className="grid border-t border-ink sm:grid-cols-2">
         {strengths.map((item, index) => (
